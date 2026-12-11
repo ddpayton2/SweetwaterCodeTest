@@ -24,7 +24,26 @@
     $miscCommentResults = array();
 
     while ($row = $result->fetch_assoc()) {
-        if ()
+        if ($row["comment"].str_contains("candy")){
+            $candyResult[] = $row["comment"];
+        }
+        else if ($row["comment"].str_contains("call me")){
+            $callCommentResults[] = $row["comment"];
+        }
+        else if ($row["comment"].str_contains("referred")){
+            $referredCommentsResults[] = $row["comment"];
+        }
+        else if ($row["comment"].str_contains("signature")){
+            $signatureResults[] = $row["comment"];
+        }
+        else {
+            $miscCommentResults[] = $row["comment"];
+        }
     }
 
+    echo $candyResult;
+    echo $callCommentResults;
+    echo $referredCommentsResults;
+    echo $signatureResults;
+    echo $miscCommentResults;
 }
