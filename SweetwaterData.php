@@ -27,24 +27,39 @@
         $miscCommentResults = array();
 
         while ($row = $result->fetch()) {
-            if (str_contains($row['comment'],("candy"))) {
-                $candyResult[] = $row['comment'];
-            } else if (str_contains($row['comment'],"call me")) {
-                $callCommentResults[] = $row['comment'];
-            } else if (str_contains($row['comment'],("referred"))) {
-                $referredCommentsResults[] = $row['comment'];
-            } else if (str_contains($row['comment'],("signature"))) {
-                $signatureResults[] = $row['comment'];
+            if (str_contains($row['comments'],("candy"))) {
+                $candyResult[] = $row['comments'];
+            } else if (str_contains($row['comments'],"call me")) {
+                $callCommentResults[] = $row['comments'];
+            } else if (str_contains($row['comments'],("referred"))) {
+                $referredCommentsResults[] = $row['comments'];
+            } else if (str_contains($row['comments'],("signature"))) {
+                $signatureResults[] = $row['comments'];
             } else {
-                $miscCommentResults[] = $row['comment'];
+                $miscCommentResults[] = $row['comments'];
             }
-            }
+        }
 
-        echo $candyResults . "<td>";
-        echo $callCommentResults . "<td>";
-        echo $referredCommentsResults . "<td>";
-        echo $signatureResults . "<td>";
-        echo $miscCommentResults . "<td>";
+        echo "candy results";
+        foreach ($candyResult as $value) {
+            echo $value;
+        }
+        echo "call comment results";
+        foreach ($callCommentResults as $value) {
+            echo $value;
+        }
+        echo "referred comment results";
+        foreach ($referredCommentsResults as $value) {
+            echo $value;
+        }
+        echo "signature results";
+        foreach ($signatureResults as $value) {
+            echo $value;
+        }
+        echo "misc results";
+        foreach ($miscCommentResults as $value) {
+            echo $value;
+        }
     }
     catch(PDOException $e) {
         echo "Error: " . $e->getMessage();
