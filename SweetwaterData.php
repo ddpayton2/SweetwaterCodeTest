@@ -7,7 +7,6 @@
 
     try {
         $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-        // set the PDO error mode to exception
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch(PDOException $e){
         die("Could not connect. " . $e->getMessage());
@@ -15,50 +14,34 @@
 
     try {
 
-
         $sql = "SELECT *
                 FROM sweetwater_test;";
 
         $result = $conn->query($sql);
-        $candyResults = array();
-        $callCommentResults = array();
-        $referredCommentsResults = array();
-        $signatureResults = array();
-        $miscCommentResults = array();
+
+        $categories = [
+            'Candy Mentions'     => [],
+            'Call Me Requests'   => [],
+            'Referred Customers' => [],
+            'Signature Notes'    => [],
+            'Miscellaneous'      => [],
+        ];
 
         while ($row = $result->fetch()) {
-            if (str_contains($row['comments'],("candy"))) {
-                $candyResult[] = $row['comments'];
-            } else if (str_contains($row['comments'],"call me")) {
-                $callCommentResults[] = $row['comments'];
-            } else if (str_contains($row['comments'],("referred"))) {
-                $referredCommentsResults[] = $row['comments'];
-            } else if (str_contains($row['comments'],("signature"))) {
-                $signatureResults[] = $row['comments'];
-            } else {
-                $miscCommentResults[] = $row['comments'];
-            }
-        }
+            $comment = $row['comments'] ?? '';
+            $lowerComment = strtolower($comment);
 
-        echo "candy results";
-        foreach ($candyResult as $value) {
-            echo $value;
-        }
-        echo "call comment results";
-        foreach ($callCommentResults as $value) {
-            echo $value;
-        }
-        echo "referred comment results";
-        foreach ($referredCommentsResults as $value) {
-            echo $value;
-        }
-        echo "signature results";
-        foreach ($signatureResults as $value) {
-            echo $value;
-        }
-        echo "misc results";
-        foreach ($miscCommentResults as $value) {
-            echo $value;
+            if (str_contains($lowerComment, 'candy')) {
+                $categories['Candy Mentions'][] = $comment;
+            } elseif (str_contains($lowerComment, 'call me')) {
+                $categories['Call Me Requests'][] = $comment;
+            } elseif (str_contains($lowerComment, 'referred')) {
+                $categories['Referred Customers'][] = $comment;
+            } elseif (str_contains($lowerComment, 'signature')) {
+                $categories['Signature Notes'][] = $comment;
+            } else {
+                $categories['Miscellaneous'][] = $comment;
+            }
         }
     }
     catch(PDOException $e) {
